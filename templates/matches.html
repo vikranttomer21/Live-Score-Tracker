@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Matches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <div class="logo">Live Scores</div>
+            <div class="nav-links"><span>Home</span><span>Series</span><span>Fixtures</span></div>
+        </div>
+        <div class="matches-header">
+            <h1>Live Cricket Matches</h1>
+        </div>
+        <div id="matches-list" class="matches-grid">
+            {% if matches %}
+                {% for match in matches %}
+                <a href="/match?url={{ match.url }}" class="match-card">
+                    <div class="match-card-header">
+                        <span>🔴 LIVE</span>
+                        <span>{{ match.status }}</span>
+                    </div>
+                    <div class="match-card-body">
+                        <div class="team"><span class="team-name">{{ match.team1 }}</span><span class="team-score">{{ match.score1 }}</span></div>
+                        <div class="team"><span class="team-name">{{ match.team2 }}</span><span class="team-score">{{ match.score2 }}</span></div>
+                    </div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <p class="no-matches">Fetching live matches... Please wait a moment and refresh.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

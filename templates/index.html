@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cricket Score Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-match-url="{{ match_url_encoded }}">
+    <div class="crex-container">
+        <div class="header">
+            <div class="logo">Live Scores</div>
+            <div class="nav-links">
+                <a href="/"><span>Home</span></a>
+                <span>Series</span><span>Fixtures</span>
+            </div>
+        </div>
+        <div class="match-overview">
+             <p id="match-title" class="match-title">Fetching live match details...</p>
+            <div class="score-summary">
+                <div class="team-score-card">
+                    <span id="team1-name" class="team-name">TEAM</span>
+                    <span id="team1-score" class="score">0-0</span>
+                    <span id="overs" class="overs">(0.0)</span>
+                </div>
+                <div id="live-event-display" class="live-event">Live</div>
+                <div class="crr-info">
+                    <span id="crr-label" class="label">CRR: -.--</span>
+                    <span id="toss-info" class="toss-info">Toss Info...</span>
+                </div>
+            </div>
+        </div>
+        <div class="tabs">
+            <a href="/info?url={{ match_url_encoded }}"><span>Match info</span></a>
+            <a href="/match?url={{ match_url_encoded }}" class="active"><span>Live</span></a>
+            <a href="/scorecard?url={{ match_url_encoded }}"><span>Scorecard</span></a>
+        </div>
+        <div class="live-details">
+            <div class="players-on-field">
+                <div class="player-card"><div class="player-info"><span id="batsman1-name">Batsman 1</span><span id="batsman1-score">...</span></div></div>
+                <div class="player-card"><div class="player-info"><span id="batsman2-name">Batsman 2</span><span id="batsman2-score">...</span></div></div>
+                <div class="player-card bowler"><div class="player-info"><span id="bowler-name">Bowler</span><span id="bowler-figures">...</span></div></div>
+            </div>
+            <div class="commentary-section">
+                <h4>Commentary</h4>
+                <ul id="commentary-list" class="commentary-feed"><li>Fetching...</li></ul>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="projected-score-section">
+                <h4>Projected Score</h4>
+                <p>Not Available</p>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

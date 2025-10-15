@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+# Secrets
+*.json
+*.env
+service_account.json
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-match-url="{{ match_url_encoded }}">
+    <div class="crex-container">
+        <div class="header">
+            <div class="logo"></div>
+            <div class="nav-links"><a href="/"><span>Home</span></a><span>Series</span><span>Fixtures</span><span>Stats Corner</span><span>Rankings</span><span class="dark-mode">Dark</span></div>
+        </div>
+        <div class="tabs">
+            <a href="/info?url={{ match_url_encoded }}" class="active"><span>Match info</span></a>
+            <a href="/match?url={{ match_url_encoded }}"><span>Live</span></a>
+            <a href="/scorecard?url={{ match_url_encoded }}"><span>Scorecard</span></a>
+        </div>
+        <div class="info-wrapper">
+            <div class="info-details-section">
+                <h3>Match Details</h3>
+                <div id="match-details-content">
+                    <p><strong>Series:</strong> <span id="info-series">...</span></p>
+                    <p><strong>Date:</strong> <span id="info-date">...</span></p>
+                    <p><strong>Venue:</strong> <span id="info-venue">...</span></p>
+                </div>
+            </div>
+            <div class="playing-xi-section">
+                <h3>Playing XI</h3>
+                <div class="xi-columns">
+                    <div class="xi-team"><h4 id="xi-team1-name">Team 1</h4><ul id="xi-team1-list"></ul></div>
+                    <div class="xi-team"><h4 id="xi-team2-name">Team 2</h4><ul id="xi-team2-list"></ul></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='match_info.js') }}"></script>
+</body>
+</html>

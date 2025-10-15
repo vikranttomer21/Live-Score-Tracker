@@ -1,0 +1,127 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+}
+.main-container, .crex-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #0d0d0d;
+    border-bottom: 1px solid #333;
+    grid-column: 1 / -1;
+}
+.header .logo { font-weight: bold; font-size: 24px; color: #4CAF50; }
+.header .nav-links span { margin-left: 25px; cursor: pointer; transition: color 0.2s; font-size: 15px; }
+.header .nav-links span:hover { color: #4CAF50; }
+.header a { text-decoration: none; color: inherit; }
+.matches-header { padding: 20px 0; border-bottom: 1px solid #333; margin-bottom: 20px; }
+.matches-header h1 { margin: 0; color: #fff; }
+.matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+.match-card { display: block; background-color: #1a1a1a; border-radius: 8px; text-decoration: none; color: #e0e0e0; padding: 20px; transition: transform 0.2s, border-color 0.2s; border: 1px solid #2a2a2a; }
+.match-card:hover { transform: translateY(-5px); border-color: #4CAF50; }
+.match-card-header { display: flex; justify-content: space-between; font-size: 13px; color: #aaa; margin-bottom: 15px; text-transform: uppercase; }
+.match-card-header span:first-child { color: #e60000; font-weight: bold; }
+.match-card-body .team { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 18px; }
+.match-card-body .team-name { font-weight: bold; color: #fff; }
+.match-card-body .team-score { font-weight: bold; color: #4CAF50; font-size: 20px; }
+.no-matches { color: #aaa; font-size: 18px; }
+.crex-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 20px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    padding: 0;
+}
+.match-overview { grid-column: 1 / -1; padding: 20px 30px; border-bottom: 1px solid #333; }
+.match-overview .match-title { font-size: 15px; color: #bbb; margin-bottom: 15px; }
+.score-summary { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+.team-score-card { display: flex; align-items: baseline; gap: 10px; }
+.team-score-card .team-name { font-size: 28px; font-weight: bold; color: #fff; }
+.team-score-card .score { font-size: 32px; font-weight: bold; color: #4CAF50; }
+.team-score-card .overs { font-size: 18px; color: #aaa; }
+.crr-info { text-align: right; }
+.crr-info .label { display: block; font-size: 14px; color: #bbb; }
+.crr-info .toss-info { font-size: 14px; background-color: #333; padding: 4px 8px; border-radius: 4px; margin-top: 5px; display: inline-block; }
+.tabs { grid-column: 1 / -1; display: flex; padding: 0 30px; border-bottom: 1px solid #333; }
+.tabs a { text-decoration: none; color: inherit; }
+.tabs a span { padding: 12px 20px; cursor: pointer; font-size: 15px; color: #aaa; border-bottom: 2px solid transparent; transition: all 0.2s; display: block; }
+.tabs a.active span { color: #4CAF50; border-bottom-color: #4CAF50; font-weight: bold; }
+.live-details { grid-column: 1 / 2; padding: 20px 30px; }
+.players-on-field { display: flex; justify-content: space-around; align-items: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #333; }
+.player-card .player-info span:first-child { display: block; font-weight: bold; color: #fff; font-size: 16px; }
+.commentary-section h4 { margin-top: 0; margin-bottom: 15px; color: #fff; }
+.commentary-feed { list-style-type: none; padding: 0; margin: 0; max-height: 400px; overflow-y: auto; background-color: #2a2a2a; padding: 15px; border-radius: 6px; }
+.commentary-feed li { padding: 8px 0; border-bottom: 1px solid #383838; font-size: 14px; }
+.right-panel { grid-column: 2 / 3; padding: 20px; border-left: 1px solid #333; }
+.live-event { font-size: 28px; font-weight: bold; color: #e6b800; padding: 5px 15px; border-radius: 6px; transition: all 0.3s ease-in-out; }
+.event-w, .event-4, .event-6 { color: #fff; animation: fade-in-pulse 0.8s ease-in-out; }
+.event-w { background-color: #e60000; }
+.event-4 { background-color: #4CAF50; }
+.event-6 { background-color: #2196F3; }
+.scorecard-wrapper, .info-wrapper { grid-column: 1 / -1; padding: 20px 30px; color: #e0e0e0; }
+@keyframes fade-in-pulse { 0% { opacity: 0; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+/* Add other scorecard and info styles from your original file */
+/* --- Scorecard Table Fixes --- */
+.scorecard-wrapper h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scorecard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #2a2a2a;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 15px;
+}
+
+.scorecard-table th, 
+.scorecard-table td {
+    padding: 12px 15px;
+    text-align: left;
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.scorecard-table thead {
+    background-color: #1a1a1a;
+}
+
+.scorecard-table th {
+    font-weight: bold;
+    color: #aaa;
+}
+
+.scorecard-table tbody tr {
+    border-bottom: 1px solid #383838;
+}
+.scorecard-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Column Widths */
+.scorecard-table .batter-col { width: 40%; }
+.scorecard-table .dismissal-col { width: 30%; color: #aaa; font-size: 13px; }
+.scorecard-table .bowler-col { width: 60%; }
+.scorecard-table .player-name-cell { font-weight: bold; color: #fff; }
+
+/* Right-align the stats columns */
+.scorecard-table th:not(:first-child),
+.scorecard-table td:not(:first-child) {
+    text-align: right;
+    width: 8%; /* Give them a consistent width */
+}

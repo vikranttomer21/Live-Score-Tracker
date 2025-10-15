@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Scorecard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-match-url="{{ match_url_encoded }}">
+    <div class="crex-container">
+        <div class="header">
+            <div class="logo"></div>
+            <div class="nav-links"><a href="/"><span>Home</span></a><span>Series</span><span>Fixtures</span><span>Stats Corner</span><span>Rankings</span><span class="dark-mode">Dark</span></div>
+        </div>
+        <div class="tabs">
+            <a href="/info?url={{ match_url_encoded }}"><span>Match info</span></a>
+            <a href="/match?url={{ match_url_encoded }}"><span>Live</span></a>
+            <a href="/scorecard?url={{ match_url_encoded }}" class="active"><span>Scorecard</span></a>
+        </div>
+        <div class="scorecard-wrapper">
+            <h2 id="scorecard-team-name">Team Scorecard</h2>
+            <h3>BATTING</h3>
+            <table class="scorecard-table">
+                <thead><tr><th class="batter-col">Batter</th><th class="dismissal-col"></th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead>
+                <tbody id="batting-table-body"></tbody>
+            </table>
+            <h3>BOWLING</h3>
+            <table class="scorecard-table">
+                <thead><tr><th class="bowler-col">Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ER</th></tr></thead>
+                <tbody id="bowling-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='scorecard.js') }}"></script>
+</body>
+</html>
